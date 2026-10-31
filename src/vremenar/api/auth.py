@@ -4,8 +4,9 @@ from os import getenv
 from secrets import compare_digest
 from typing import Annotated, override
 
-from fastapi import Request, Security
+from fastapi import Security
 from fastapi.security import APIKeyHeader
+from starlette.requests import HTTPConnection  # ruff: ignore[typing-only-third-party-import] - FastAPI resolves it at runtime
 
 from vremenar.exceptions import InvalidAPIKeyException
 
@@ -16,7 +17,7 @@ class RawAPIKeyHeader(APIKeyHeader):
     """API key header that tells an empty header apart from a missing one."""
 
     @override
-    async def __call__(self, request: Request) -> str | None:
+    async def __call__(self, request: HTTPConnection) -> str | None:
         """Return the raw header value, or `None` if the header is absent."""
         return request.headers.get(self.model.name)
 

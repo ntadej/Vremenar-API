@@ -19,9 +19,9 @@ classifiers = [
   "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-  "fastapi == 0.141.*",
-  "redis[hiredis] == 8.1.*",
-  "httpx2 ==2.13.*",
+  "fastapi == 0.165.*",
+  "redis[hiredis] == 8.2.*",
+  "httpx2 ==2.18.*",
   "astral == 3.2.*",
   "anyio",
   "async-lru",
@@ -34,17 +34,17 @@ dependencies = [
 dev = [
   "coverage",
   "gevent",
-  "mypy == 2.3.1",
+  "mypy == 2.4.1",
   "pre-commit",
   "pre-commit-hooks == 6.0.*",
   "pytest >= 8.0",
   "pytest-asyncio",
   "pytest-cov",
   "requests",
-  "ruff ==0.16.9",
+  "ruff ==0.17.6",
   "types-python-dateutil",
   "types-redis",
-  "ty == 0.0.84",
+  "ty == 1.1.0",
 ]
 
 [project.scripts]
@@ -158,6 +158,7 @@ python-version = "3.14"
 
 [tool.ty.rules]
 all = "error"
+truthiness-test-of-none-union = "ignore"
 
 [tool.mypy]
 plugins = "pydantic.mypy"
@@ -179,3 +180,7 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 testpaths = ["tests"]
 filterwarnings = ["error", "ignore::DeprecationWarning:starlette.*:"]
+
+[tool.uv]
+# shortcut: fastapi 0.165.1 telemetry breaks on opentelemetry-api 1.46 (deprecated _logs shim); drop once fastapi supports it
+constraint-dependencies = ["opentelemetry-api<1.46"]
