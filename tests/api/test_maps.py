@@ -1,13 +1,20 @@
 """Maps API tests."""
 
-from typing import TYPE_CHECKING
+from functools import partial
 
 import pytest
-
-if TYPE_CHECKING:
-    from httpx2 import AsyncClient
+from httpx2 import AsyncClient, MockTransport, Response
 
 TIMEOUT = 3
+
+
+@pytest.fixture(autouse=True)
+def mock_dwd_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Replace DWD map availability probes with an empty response."""
+    # empty text: no InvalidDimensionValue, so the map counts as available
+    transport = MockTransport(lambda _: Response(200, text=""))
+    mocked = partial(AsyncClient, transport=transport)
+    monkeypatch.setattr("vremenar.sources.dwd.maps.AsyncClient", mocked)
 
 
 @pytest.mark.asyncio
