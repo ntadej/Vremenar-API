@@ -44,7 +44,7 @@ dev = [
   "ruff ==0.17.6",
   "types-python-dateutil",
   "types-redis",
-  "ty == 1.1.0",
+  "ty ==1.2.0",
 ]
 
 [project.scripts]
