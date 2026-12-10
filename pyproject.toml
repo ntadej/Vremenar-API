@@ -41,7 +41,7 @@ dev = [
   "pytest-asyncio",
   "pytest-cov",
   "requests",
-  "ruff ==0.17.6",
+  "ruff ==0.17.7",
   "types-python-dateutil",
   "types-redis",
   "ty == 1.1.0",
