@@ -121,7 +121,7 @@ async def conditions_map(
     map_id: str,
     *,
     response: Response,
-    extended: Annotated[bool, Query(include_in_schema=False)] = False,  # ruff: ignore[unused-function-argument]
+    extended: Annotated[bool, Query(include_in_schema=False)] = False,  # ruff: ignore[unused-function-parameter]
 ) -> list[WeatherInfo]:
     """Get weather conditions map for a specific ID."""
     weather_map = await get_weather_map(country, map_id)

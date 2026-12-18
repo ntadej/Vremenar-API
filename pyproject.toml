@@ -19,7 +19,7 @@ classifiers = [
   "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-  "fastapi == 0.165.*",
+  "fastapi == 0.168.*",
   "redis[hiredis] == 8.2.*",
   "httpx2 ==2.18.*",
   "astral == 3.2.*",
@@ -34,17 +34,17 @@ dependencies = [
 dev = [
   "coverage",
   "gevent",
-  "mypy == 2.4.1",
+  "mypy == 2.5.0",
   "pre-commit",
   "pre-commit-hooks == 6.0.*",
   "pytest >= 8.0",
   "pytest-asyncio",
   "pytest-cov",
   "requests",
-  "ruff ==0.17.6",
+  "ruff ==0.17.8",
   "types-python-dateutil",
   "types-redis",
-  "ty == 1.1.0",
+  "ty == 1.5.0",
 ]
 
 [project.scripts]
@@ -131,9 +131,9 @@ select = [
   "TRY",   # tryceratops
 ]
 ignore = [
-  "incorrect-blank-line-before-class", # conflicting with no-blank-line-before-class
-  "multi-line-summary-second-line",    # conflicting with multi-line-summary-first-line
-  "non-empty-init-module",             # not wanted
+  "incorrect-blank-line-before-class-docstring", # conflicting with blank-line-before-class-docstring
+  "multiline-docstring-summary-on-first-line",   # conflicting with multiline-docstring-summary-on-separate-line
+  "non-empty-init-module",                       # not wanted
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -180,7 +180,3 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 testpaths = ["tests"]
 filterwarnings = ["error", "ignore::DeprecationWarning:starlette.*:"]
-
-[tool.uv]
-# shortcut: fastapi 0.165.1 telemetry breaks on opentelemetry-api 1.46 (deprecated _logs shim); drop once fastapi supports it
-constraint-dependencies = ["opentelemetry-api<1.46"]
