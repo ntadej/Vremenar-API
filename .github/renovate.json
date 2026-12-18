@@ -15,6 +15,18 @@
       ],
       "datasourceTemplate": "github-tags",
       "depTypeTemplate": "repository"
+    },
+    {
+      "customType": "regex",
+      "description": "Update Python version in the uv Docker image tag together with the python image",
+      "managerFilePatterns": [
+        "/(^|/)Dockerfile$/"
+      ],
+      "matchStrings": [
+        "ghcr\\.io/astral-sh/uv:[^\\s-]+-python(?<currentValue>[0-9.]+)-"
+      ],
+      "depNameTemplate": "python",
+      "datasourceTemplate": "docker"
     }
   ],
   "packageRules": [
